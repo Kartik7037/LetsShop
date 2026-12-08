@@ -30,17 +30,26 @@
  },
  
  "TC004_LogoutUser" : {
- "email" : "test@123mail.com",
+ "email" : "testUser1",
  "password" : "Hello@123"
  },
  
  "TC005_LoginUser" : {
- "email" : "test@123mail.com",
+ "email" : "testUser1",
  "password" : "Hello@123"
  },
  
   "TC006_RegistrationWithExistingEmail" : {
- "name" : "testUser",
- "email" : "test@123mail.com"
+ "name" : "testUser1",
+ "email" : "hello2@email.com"
+ },
+ 
+ "TC007_VerifyAllProductsAndProductDetailPage" : {
+ "Product Name" : "Blue Top",
+ "Category" : "Category: Women > Tops",
+ "Price" : "Rs. 500",
+ "Availability" : "In Stock",
+ "Condition" : "New",
+ "Brand" : "Polo"
  }
 }

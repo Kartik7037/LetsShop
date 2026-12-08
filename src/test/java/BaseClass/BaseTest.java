@@ -63,7 +63,7 @@ public class BaseTest {
 		caps.setBrowserName("chrome");
 		driver = new RemoteWebDriver(new URI("http://192.168.0.104:4444").toURL(), caps);
 		
-		//driver = new ChromeDriver(options);
+		driver = new ChromeDriver();
 		driver.manage().window().setSize(new Dimension(1440,900));
 		driver.manage().window().maximize();
 		createReport();

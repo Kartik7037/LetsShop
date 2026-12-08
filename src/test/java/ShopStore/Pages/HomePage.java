@@ -1,6 +1,9 @@
 package ShopStore.Pages;
 
+import java.util.List;
+
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 
 import com.aventstack.extentreports.Status;
@@ -19,6 +22,11 @@ public class HomePage extends Components{
 	protected By continueBtn = By.xpath("//a[@data-qa='continue-button']");
 	protected By testCasesLink = By.xpath("//ul[contains(@class,'navbar')]/li/a[contains(text(),'Cases')]");
 	protected By logoutBtn = By.xpath("//i[contains(@class,'lock')]");
+	protected By productsBtn = By.xpath("//a[contains(text(),'Products')]");
+	protected By AllProductsLabel = By.xpath("//h2[contains(text(),'All')]");
+	protected By productsList = By.xpath("//div[@class='features_items']");
+	protected By viewProduct = By.xpath("//a[contains(@href,'product_details')]");
+	protected By Products = By.xpath("//div[contains(@class,'image-wrapper')]/parent::div");
 	String ApplicationName = "ShopStore";
 	
 	public void goTo() {
@@ -65,5 +73,24 @@ public class HomePage extends Components{
 		updateTestReporter(getClass().getSimpleName(), "Click Logout Button", Status.PASS,"Logout Button is clicked and user is logged out");
 		waitForSometime();
 		updateTestReporter(getClass().getSimpleName(), "Verify user is navigated to login page", Status.PASS,"User is navigated to login page");
+	}
+	
+	public void clickProductsBtn() {
+		waitElementToAppear(productsBtn);
+		getElement(productsBtn).click();
+		updateTestReporter(getClass().getSimpleName(), "Click Products Button", Status.PASS,"Products button is clicked and user navigated to Products Page");
+		Assert.assertTrue(verifyObjectDisplayed(AllProductsLabel), " ALL PRODUCTS page is not visible");
+		updateTestReporter(getClass().getSimpleName(), "User should be navigated to ALL PRODUCTS page successfully", Status.PASS,"User is navigated to ALL PRODUCTS page successfully");
+		Assert.assertTrue(verifyObjectDisplayed(productsList), "Products list is visible");
+		updateTestReporter(getClass().getSimpleName(), "Products list should be visible", Status.PASS,"The products list is visible");    
+	}
+	
+	public void clickViewProductNo(String Product) {
+		List<WebElement> li = getElements(Products);
+		for(int i=0;i<li.size();i++) {
+			if(getElementText(li.get(i)).equals(Product)) {
+				//need to complete from step 7
+			}
+		}
 	}
 }

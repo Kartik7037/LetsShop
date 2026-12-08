@@ -86,7 +86,7 @@ public class SignupLoginPage extends Components{
     		updateTestReporter(getClass().getSimpleName(), "Click Signup Button", Status.PASS,"Signup Button is clicked and error message 'Email Address already exist!' is visible");
     	}
     	else {
-    		updateTestReporter(getClass().getSimpleName(), "Click Signup Button", Status.PASS,"Signup Button is clicked and AccountInfo page displayed");
+    		updateTestReporter(getClass().getSimpleName(), "Click Signup Button", Status.FAIL,"Signup Button is clicked and AccountInfo page displayed");
     	}
     	waitForSometime();
     }

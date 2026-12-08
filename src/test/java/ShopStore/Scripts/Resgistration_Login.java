@@ -17,6 +17,8 @@ import com.aventstack.extentreports.Status;
 import BaseClass.BaseTest;
 import ShopStore.Pages.AccountInfoPage;
 import ShopStore.Pages.HomePage;
+import ShopStore.Pages.ProductDetailsPage;
+import ShopStore.Pages.ProductsPage;
 import ShopStore.Pages.RegistrationConfirmationPage;
 import ShopStore.Pages.SignupLoginPage;
 import ShopStore.Pages.TestCasesPage;
@@ -157,6 +159,24 @@ public class Resgistration_Login extends BaseTest{
 			signupLoginPage.enterSignupEmail(input.get("email"));
 			signupLoginPage.clickSignupBtn();
 			signupLoginPage.validateSignupErrorMessage();
+			
+		}catch (Exception e) {
+			updateTestReporter(getClass().getSimpleName(), "Run script", Status.FAIL, "Test Failed due to: " + e);
+		}
+	}
+	
+	
+	@Test(dataProvider= "getData")
+	public void TC007_VerifyAllProductsAndProductDetailPage(HashMap<String,String> input) {
+		try {
+			HomePage homePage = new HomePage();
+			ProductsPage productsPage = new ProductsPage();
+			ProductDetailsPage productDetailsPage = new ProductDetailsPage();
+			
+			homePage.goTo();
+			homePage.clickProductsBtn();
+			productsPage.clickViewProductBtn();
+			productDetailsPage.validateProductDetails(input.get("Product Name"), input.get("Category"), input.get("Price"), input.get("Availability"), input.get("Condition"), input.get("Brand"));
 			
 		}catch (Exception e) {
 			updateTestReporter(getClass().getSimpleName(), "Run script", Status.FAIL, "Test Failed due to: " + e);

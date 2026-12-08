@@ -9,10 +9,14 @@
 <table>
 <tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
 <tr><th colspan="8">Suite</th></tr>
-<tr><td><a href="#t0">Test</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">48,653</td><td></td><td></td></tr>
+<tr><td><a href="#t0">Test</a></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num attn">1</td><td class="num">13,490</td><td></td><td></td></tr>
 </table>
-<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Test &#8212; passed</th></tr><tr class="passedeven"><td rowspan="1">ShopStore.Scripts.Resgistration_Login</td><td><a href="#m0">TC006_RegistrationWithExistingEmail</a></td><td rowspan="1">1769437013320</td><td rowspan="1">45720</td></tr></tbody>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Test &#8212; failed</th></tr><tr class="failedeven"><td rowspan="1">ShopStore.Scripts.Resgistration_Login</td><td><a href="#m0">TC007_VerifyAllProductsAndProductDetailPage</a></td><td rowspan="1">1796658491615</td><td rowspan="1">10784</td></tr></tbody>
 </table>
-<h2>Test</h2><h3 id="m0">ShopStore.Scripts.Resgistration_Login#TC006_RegistrationWithExistingEmail</h3><table class="result"><tr class="param"><th>Parameter #1</th></tr><tr class="param stripe"><td>{name=testUser, email=test@123mail.com}</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h2>Test</h2><h3 id="m0">ShopStore.Scripts.Resgistration_Login#TC007_VerifyAllProductsAndProductDetailPage</h3><table class="result"><tr class="param"><th>Parameter #1</th></tr><tr class="param stripe"><td>{Availability=In Stock, Condition=New, Brand=Polo, Category=Category: Women &gt; Tops, Price=Rs. 500, Product Name=Blue Top}</td></tr><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.AssertionError: Incorrect Availability expected [true] but found [false]
+	at ShopStore.Pages.ProductDetailsPage.validateProductDetails(ProductDetailsPage.java:29)
+	at ShopStore.Scripts.Resgistration_Login.TC007_VerifyAllProductsAndProductDetailPage(Resgistration_Login.java:179)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+... Removed 30 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
 </body>
 </html>

@@ -43,6 +43,7 @@ public class Components extends BaseTest{
 		return driver.findElement(by);
 	}
 	
+	
 	public List<WebElement> getElements(By by){
 		return driver.findElements(by);
 	}
@@ -61,6 +62,8 @@ public class Components extends BaseTest{
     	return getElement(by).isDisplayed();
     }
     
+    
+    
     public String trimOrderId(By element) {
     	return getElement(element).getText().trim().split(" ")[1];
     }
@@ -75,9 +78,17 @@ public class Components extends BaseTest{
     	Select sel = new Select(getElement(by));
     	sel.selectByVisibleText(text);
     }
+    
+    public String getTrimText(By element) {
+    	return getElement(element).getText().trim();
+    }
 
     public String getElementText(By by) {
     	return getElement(by).getText();
+    }
+    
+    public String getElementText(WebElement ele) {
+    	return ele.getText();
     }
     
     public void waitForSometime() {
